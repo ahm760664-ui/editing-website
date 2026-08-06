@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ProLens Studio — Elevate Your Creative Content in Seconds</title>
+<meta name="description" content="ProLens Studio is the friendly creative editing platform with smart photo enhancement, quick video trimming and beautiful design templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+  theme:{extend:{
+    colors:{
+      ink:'#1E1E2F',paper:'#F9FBFD',
+      brand:{50:'#EEF2FF',100:'#E0E7FF',500:'#6366F1',600:'#4F46E5',700:'#4338CA'},
+      grape:{100:'#F3E8FF',400:'#A78BFA',500:'#8B5CF6',600:'#7C3AED'},
+      candy:{100:'#FCE7F3',400:'#F472B6',500:'#EC4899'},
+      sun:{100:'#FEF9C3',400:'#FACC15'},
+      mint:{100:'#DCFCE7',500:'#22C55E'}
+    },
+    fontFamily:{display:['Poppins','sans-serif'],body:['Inter','sans-serif']},
+    boxShadow:{
+      soft:'0 10px 40px -12px rgba(30,30,47,.12)',
+      lift:'0 24px 60px -16px rgba(79,70,229,.22)',
+      glow:'0 12px 32px -8px rgba(139,92,246,.45)'
+    },
+    animation:{float:'float 6s ease-in-out infinite',floatSlow:'float 9s ease-in-out infinite'},
+    keyframes:{float:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-14px)'}}}
+  }}
+}
+</script>
+<style>
+  .grad-text{background:linear-gradient(120deg,#6366F1,#8B5CF6 45%,#EC4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .grad-btn{background:linear-gradient(120deg,#6366F1,#8B5CF6 55%,#EC4899);background-size:180% auto;transition:background-position .4s ease,transform .3s,box-shadow .3s}
+  .grad-btn:hover{background-position:right center}
+  .blob{position:absolute;border-radius:9999px;filter:blur(70px);pointer-events:none;z-index:0}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  #nav.scrolled{background:rgba(249,251,253,.86);backdrop-filter:blur(14px);box-shadow:0 8px 30px -12px rgba(30,30,47,.14)}
+  #dropzone.dragover{border-color:#8B5CF6;background:#F3E8FF;transform:scale(1.01)}
+  .preset-btn.active{outline:3px solid #8B5CF6;outline-offset:2px}
+  input[type=range]{accent-color:#7C3AED}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.animate-float,.animate-floatSlow{animation:none}}
+</style>
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-brand-100">
+
+<!-- ================= NAVIGATION ================= -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <span class="w-10 h-10 rounded-2xl grad-btn text-white flex items-center justify-center text-lg shadow-glow group-hover:scale-105 transition-transform duration-300">📷</span>
+      <span class="font-display font-bold text-lg tracking-tight">ProLens <span class="grad-text">Studio</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="#tools" class="hover:text-brand-600 transition-colors">Tools</a>
+      <a href="#templates" class="hover:text-brand-600 transition-colors">Templates</a>
+      <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+      <a href="#about" class="hover:text-brand-600 transition-colors">About</a>
+    </div>
+    <div class="hidden md:block">
+      <a href="#demo" class="grad-btn text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-glow hover:scale-105 hover:shadow-lift transition-all duration-300 inline-block">Get Started</a>
+    </div>
+    <button id="menuBtn" class="md:hidden w-10 h-10 rounded-xl bg-white shadow-soft flex flex-col items-center justify-center gap-1.5" aria-label="Open menu">
+      <span class="w-5 h-0.5 bg-ink rounded"></span><span class="w-5 h-0.5 bg-ink rounded"></span><span class="w-5 h-0.5 bg-ink rounded"></span>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="md:hidden hidden mx-4 mb-3 bg-white rounded-2xl shadow-lift p-5 space-y-2 text-sm font-medium">
+    <a href="#tools" class="block py-2 px-3 rounded-xl hover:bg-brand-50">Tools</a>
+    <a href="#templates" class="block py-2 px-3 rounded-xl hover:bg-brand-50">Templates</a>
+    <a href="#pricing" class="block py-2 px-3 rounded-xl hover:bg-brand-50">Pricing</a>
+    <a href="#about" class="block py-2 px-3 rounded-xl hover:bg-brand-50">About</a>
+    <a href="#demo" class="grad-btn block text-center text-white font-semibold px-6 py-3 rounded-full">Get Started</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative overflow-hidden pt-32 pb-24">
+  <div class="blob w-[480px] h-[480px] bg-brand-100 -top-24 -left-24 opacity-70"></div>
+  <div class="blob w-[420px] h-[420px] bg-candy-100 top-40 -right-24"></div>
+  <div class="blob w-[300px] h-[300px] bg-grape-100 bottom-0 left-1/3"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-white border border-brand-100 text-brand-600 text-xs font-semibold px-4 py-1.5 rounded-full shadow-soft mb-6">
+        <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span> New: Smart Photo Enhancer 2.0
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl leading-[1.12] tracking-tight">
+        Elevate Your <span class="grad-text">Creative Content</span> in Seconds
+      </h1>
+      <p class="mt-6 text-lg text-ink/60 leading-relaxed max-w-xl">
+        Edit photos, trim videos and design scroll-stopping visuals — no learning curve, no heavy software. Just open, create, and publish.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#demo" class="grad-btn text-white font-semibold px-8 py-4 rounded-full shadow-glow hover:scale-105 hover:shadow-lift transition-all duration-300">Start Creating — Free</a>
+        <a href="#tools" class="bg-white text-ink font-semibold px-8 py-4 rounded-full border border-ink/10 shadow-soft hover:scale-105 hover:border-brand-500 hover:text-brand-600 transition-all duration-300">See the Tools</a>
+      </div>
+      <div class="mt-12 flex flex-wrap gap-10">
+        <div><p class="font-display font-extrabold text-3xl grad-text">1.2M+</p><p class="text-sm text-ink/50 mt-1">Creations exported</p></div>
+        <div><p class="font-display font-extrabold text-3xl grad-text">40s</p><p class="text-sm text-ink/50 mt-1">Average edit time</p></div>
+        <div><p class="font-display font-extrabold text-3xl grad-text">4.9★</p><p class="text-sm text-ink/50 mt-1">Creator rating</p></div>
+      </div>
+    </div>
+
+    <!-- Floating editing-interface mockup -->
+    <div class="relative reveal hidden sm:block" aria-hidden="true">
+      <div class="relative mx-auto max-w-md">
+        <div class="bg-white rounded-3xl shadow-lift p-6 animate-float">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-xl flex items-center justify-center">🖼️</span>
+            <div><p class="font-display font-semibold text-sm">sunset-beach.jpg</p><p class="text-xs text-ink/45">Smart Enhancer · Auto-tuned</p></div>
+            <span class="ml-auto text-[10px] font-bold text-white grad-btn px-2.5 py-1 rounded-full">HD</span>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-sun-400/40 via-candy-400/30 to-brand-500/40 h-40 flex items-center justify-center text-4xl">🌅</div>
+          <div class="space-y-3 mt-5">
+            <div><div class="flex justify-between text-[11px] font-medium text-ink/55 mb-1"><span>Brightness</span><span>+18</span></div>
+              <div class="h-2.5 rounded-full bg-brand-50"><div class="h-full w-[72%] rounded-full grad-btn"></div></div></div>
+            <div><div class="flex justify-between text-[11px] font-medium text-ink/55 mb-1"><span>Vibrance</span><span>+32</span></div>
+              <div class="h-2.5 rounded-full bg-brand-50"><div class="h-full w-[85%] rounded-full bg-gradient-to-r from-grape-400 to-candy-400"></div></div></div>
+          </div>
+        </div>
+        <div class="absolute -top-8 -right-6 bg-white rounded-2xl shadow-lift px-4 py-3 flex items-center gap-2 animate-floatSlow">
+          <span class="text-lg">✨</span><p class="text-xs font-semibold">Enhanced in 0.8s</p>
+        </div>
+        <div class="absolute -bottom-8 -left-6 bg-white rounded-2xl shadow-lift px-4 py-3 flex items-center gap-2 animate-float" style="animation-delay:1.2s">
+          <span class="w-7 h-7 rounded-full bg-mint-100 text-mint-500 flex items-center justify-center font-bold">✓</span>
+          <p class="text-xs font-semibold">Exported as 4K PNG</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CORE FEATURES GRID ================= -->
+<section id="tools" class="relative py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mb-3">Creative Tools</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">Everything you need to <span class="grad-text">make it pop</span></h2>
+      <p class="mt-4 text-ink/55 leading-relaxed">Three powerhouse tools, one friendly workspace. Each one is designed to get you from idea to finished content in minutes.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mt-14">
+      <!-- Photo Enhancer -->
+      <div class="reveal group relative bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 overflow-hidden">
+        <div class="absolute top-0 left-8 right-8 h-[5px] rounded-b-xl bg-gradient-to-r from-brand-500 to-grape-500"></div>
+        <span class="inline-block text-[11px] font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full mb-5">PHOTO</span>
+        <div class="w-14 h-14 rounded-2xl bg-brand-50 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">✨</div>
+        <h3 class="font-display font-bold text-xl mb-2">Smart Photo Enhancer</h3>
+        <p class="text-sm text-ink/55 leading-relaxed mb-6">One click fixes exposure, color and sharpness. Background removal, retouching and upscaling included.</p>
+        <a href="#demo" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-3 transition-all duration-300">Try Now <span>→</span></a>
+      </div>
+      <!-- Video Trimmer -->
+      <div class="reveal group relative bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 overflow-hidden" style="transition-delay:.08s">
+        <div class="absolute top-0 left-8 right-8 h-[5px] rounded-b-xl bg-gradient-to-r from-grape-500 to-candy-500"></div>
+        <span class="inline-block text-[11px] font-bold text-candy-500 bg-candy-100 px-3 py-1 rounded-full mb-5">VIDEO</span>
+        <div class="w-14 h-14 rounded-2xl bg-candy-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">🎬</div>
+        <h3 class="font-display font-bold text-xl mb-2">Quick Video Trimmer</h3>
+        <p class="text-sm text-ink/55 leading-relaxed mb-6">Cut, crop and caption clips for Reels, Shorts and TikTok — frame-accurate trimming with zero re-encoding lag.</p>
+        <a href="#demo" class="inline-flex items-center gap-1.5 text-sm font-semibold text-candy-500 group-hover:gap-3 transition-all duration-300">Try Now <span>→</span></a>
+      </div>
+      <!-- Templates -->
+      <div class="reveal group relative bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 overflow-hidden" style="transition-delay:.16s">
+        <div class="absolute top-0 left-8 right-8 h-[5px] rounded-b-xl bg-gradient-to-r from-sun-400 to-candy-400"></div>
+        <span class="inline-block text-[11px] font-bold text-grape-600 bg-grape-100 px-3 py-1 rounded-full mb-5">DESIGN</span>
+        <div class="w-14 h-14 rounded-2xl bg-grape-100 text-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">🎨</div>
+        <h3 class="font-display font-bold text-xl mb-2">Design Templates</h3>
+        <p class="text-sm text-ink/55 leading-relaxed mb-6">Thousands of trendy, ready-to-post templates for stories, posters, logos and decks. Swap colors and text in seconds.</p>
+        <a href="#demo" class="inline-flex items-center gap-1.5 text-sm font-semibold text-grape-600 group-hover:gap-3 transition-all duration-300">Try Now <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEMPLATES STRIP ================= -->
+<section id="templates" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-wrap items-center justify-between gap-6 reveal">
+      <div>
+        <h3 class="font-display font-bold text-2xl">Trending templates this week</h3>
+        <p class="text-sm text-ink/50 mt-1">Fresh drops every Monday — remix any of them free.</p>
+      </div>
+      <a href="#demo" class="grad-btn text-white text-sm font-semibold px-6 py-3 rounded-full shadow-glow hover:scale-105 transition-all duration-300">Browse All</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-8">
+      <div class="reveal rounded-3xl h-40 bg-gradient-to-br from-brand-100 to-grape-100 flex items-center justify-center text-4xl hover:scale-[1.03] hover:shadow-lift transition-all duration-300 cursor-pointer">📱</div>
+      <div class="reveal rounded-3xl h-40 bg-gradient-to-br from-candy-100 to-sun-100 flex items-center justify-center text-4xl hover:scale-[1.03] hover:shadow-lift transition-all duration-300 cursor-pointer" style="transition-delay:.05s">🎉</div>
+      <div class="reveal rounded-3xl h-40 bg-gradient-to-br from-mint-100 to-brand-100 flex items-center justify-center text-4xl hover:scale-[1.03] hover:shadow-lift transition-all duration-300 cursor-pointer" style="transition-delay:.1s">💼</div>
+      <div class="reveal rounded-3xl h-40 bg-gradient-to-br from-sun-100 to-candy-100 flex items-center justify-center text-4xl hover:scale-[1.03] hover:shadow-lift transition-all duration-300 cursor-pointer" style="transition-delay:.15s">🎵</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section id="about" class="relative py-24 overflow-hidden">
+  <div class="blob w-[380px] h-[380px] bg-grape-100 top-10 -right-24"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mb-3">Why ProLens</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">Built for creators who <span class="grad-text">move fast</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mt-14">
+      <div class="reveal bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 text-center">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-sun-100 text-3xl flex items-center justify-center mb-5">⚡</div>
+        <h3 class="font-display font-bold text-lg mb-2">Lightning Fast</h3>
+        <p class="text-sm text-ink/55 leading-relaxed">Everything runs instantly in your browser. No installs, no uploads waiting in a queue, no progress bars.</p>
+      </div>
+      <div class="reveal bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 text-center" style="transition-delay:.08s">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-grape-100 text-3xl flex items-center justify-center mb-5">🏆</div>
+        <h3 class="font-display font-bold text-lg mb-2">Pro-Level Results</h3>
+        <p class="text-sm text-ink/55 leading-relaxed">Studio-grade filters, color science and export quality — the polish of pro software with none of the complexity.</p>
+      </div>
+      <div class="reveal bg-white rounded-3xl shadow-soft hover:shadow-lift hover:-translate-y-1.5 transition-all duration-300 p-8 text-center" style="transition-delay:.16s">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-mint-100 text-3xl flex items-center justify-center mb-5">🖱️</div>
+        <h3 class="font-display font-bold text-lg mb-2">Intuitive Drag-and-Drop</h3>
+        <p class="text-sm text-ink/55 leading-relaxed">Drop a file, drag a slider, done. If you can use a smartphone, you already know how to use ProLens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING (anchor for nav) ================= -->
+<section id="pricing" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mb-3">Pricing</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl">Start free, upgrade when you're ready</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 mt-12 max-w-3xl mx-auto">
+      <div class="reveal bg-paper rounded-3xl border border-ink/5 shadow-soft p-8 text-left hover:shadow-lift transition-all duration-300">
+        <h3 class="font-display font-bold text-lg">Free</h3>
+        <p class="font-display font-extrabold text-4xl mt-3">$0<span class="text-base font-medium text-ink/40">/forever</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-ink/60">
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> All core editing tools</li>
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> 1080p exports</li>
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> 100+ starter templates</li>
+        </ul>
+        <a href="#demo" class="mt-8 block text-center bg-white border border-ink/10 font-semibold px-6 py-3 rounded-full hover:scale-105 hover:border-brand-500 hover:text-brand-600 transition-all duration-300">Start Free</a>
+      </div>
+      <div class="reveal relative bg-ink text-white rounded-3xl shadow-lift p-8 text-left hover:-translate-y-1.5 transition-all duration-300" style="transition-delay:.08s">
+        <span class="absolute -top-3 right-8 grad-btn text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-glow">MOST POPULAR</span>
+        <h3 class="font-display font-bold text-lg">Pro</h3>
+        <p class="font-display font-extrabold text-4xl mt-3">$8<span class="text-base font-medium text-white/40">/month</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-white/70">
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> 4K exports, no watermark</li>
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> Full template library</li>
+          <li class="flex gap-2"><span class="text-mint-500 font-bold">✓</span> AI enhancer unlimited</li>
+        </ul>
+        <a href="#demo" class="grad-btn mt-8 block text-center text-white font-semibold px-6 py-3 rounded-full shadow-glow hover:scale-105 transition-all duration-300">Go Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERACTIVE DEMO / UPLOAD ================= -->
+<section id="demo" class="relative py-24 overflow-hidden">
+  <div class="blob w-[420px] h-[420px] bg-brand-100 -bottom-24 -left-24"></div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mb-3">Try It Now</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">Drop a photo in — <span class="grad-text">watch it transform</span></h2>
+      <p class="mt-4 text-ink/55 leading-relaxed">This is a real, working preview of the ProLens editor. Import any image, adjust it live, and export your edit.</p>
+    </div>
+
+    <!-- Editor shell -->
+    <div class="reveal mt-12 bg-white rounded-3xl shadow-lift overflow-hidden border border-ink/5">
+      <!-- toolbar -->
+      <div class="flex flex-wrap items-center gap-3 px-6 py-4 border-b border-ink/5 bg-paper/60">
+        <span class="font-display font-semibold text-sm">🖌️ Live Editor</span>
+        <span id="fileName" class="text-xs text-ink/45">No image loaded</span>
+        <div class="ml-auto flex flex-wrap gap-2">
+          <button id="importBtn" class="grad-btn text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-glow hover:scale-105 transition-all duration-300">📂 Import Image</button>
+          <button id="sampleBtn" class="bg-white border border-ink/10 text-xs font-semibold px-5 py-2.5 rounded-full hover:scale-105 hover:border-brand-500 hover:text-brand-600 transition-all duration-300">🎨 Use Sample</button>
+          <button id="rotateBtn" class="bg-white border border-ink/10 text-xs font-semibold px-4 py-2.5 rounded-full hover:scale-105 hover:border-brand-500 transition-all duration-300" title="Rotate 90°">⟳</button>
+          <button id="flipBtn" class="bg-white border border-ink/10 text-xs font-semibold px-4 py-2.5 rounded-full hover:scale-105 hover:border-brand-500 transition-all duration-300" title="Flip horizontal">↔</button>
+          <button id="resetBtn" class="bg-white border border-ink/10 text-xs font-semibold px-5 py-2.5 rounded-full hover:scale-105 hover:border-candy-400 hover:text-candy-500 transition-all duration-300">↺ Reset</button>
+          <button id="exportBtn" class="bg-ink text-white text-xs font-semibold px-5 py-2.5 rounded-full hover:scale-105 hover:shadow-lift transition-all duration-300">⬇ Export</button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" class="hidden">
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr_320px]">
+        <!-- canvas / dropzone -->
+        <div class="relative p-6 flex items-center justify-center bg-gradient-to-br from-brand-50/60 via-paper to-grape-100/40 min-h-[380px]">
+          <div id="dropzone" class="absolute inset-6 rounded-3xl border-2 border-dashed border-brand-500/40 bg-white/40 flex flex-col items-center justify-center gap-3 text-center transition-all duration-300 cursor-pointer z-10">
+            <div class="w-16 h-16 rounded-3xl grad-btn text-white text-2xl flex items-center justify-center shadow-glow">📤</div>
+            <p class="font-display font-semibold">Drag & drop your image here</p>
+            <p class="text-xs text-ink/45">or click Import — JPG, PNG, WebP</p>
+          </div>
+          <canvas id="editorCanvas" class="hidden max-w-full max-h-[440px] rounded-2xl shadow-lift"></canvas>
+        </div>
+        <!-- controls -->
+        <div class="p-6 border-t lg:border-t-0 lg:border-l border-ink/5 space-y-5 bg-white">
+          <div>
+            <label class="flex justify-between text-xs font-semibold text-ink/60 mb-2">Brightness <span id="vBrightness" class="text-brand-600">100</span></label>
+            <input id="brightness" type="range" min="40" max="180" value="100" class="w-full">
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold text-ink/60 mb-2">Contrast <span id="vContrast" class="text-brand-600">100</span></label>
+            <input id="contrast" type="range" min="40" max="180" value="100" class="w-full">
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold text-ink/60 mb-2">Saturation <span id="vSaturation" class="text-brand-600">100</span></label>
+            <input id="saturation" type="range" min="0" max="220" value="100" class="w-full">
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-ink/60 mb-3">One-click styles</p>
+            <div id="presets" class="grid grid-cols-3 gap-2">
+              <button data-f="" class="preset-btn active bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Original</button>
+              <button data-f="saturate(1.6) contrast(1.1)" class="preset-btn bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Vivid</button>
+              <button data-f="grayscale(1) contrast(1.15)" class="preset-btn bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Noir</button>
+              <button data-f="sepia(.55) saturate(1.2)" class="preset-btn bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Vintage</button>
+              <button data-f="hue-rotate(-18deg) saturate(1.2)" class="preset-btn bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Cool</button>
+              <button data-f="hue-rotate(18deg) sepia(.2) saturate(1.3)" class="preset-btn bg-paper border border-ink/10 rounded-xl py-2 text-[11px] font-semibold hover:border-brand-500 transition-all duration-300">Warm</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-ink/40 leading-relaxed pt-2 border-t border-ink/5">✨ Everything happens locally in your browser — your photos never leave your device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-ink text-white/70">
+  <div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-9 h-9 rounded-xl grad-btn text-white flex items-center justify-center">📷</span>
+        <span class="font-display font-bold text-white text-lg">ProLens Studio</span>
+      </div>
+      <p class="text-sm leading-relaxed max-w-sm">The friendly creative platform for photos, video and design. Make beautiful things, fast.</p>
+      <div class="flex gap-3 mt-6">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-500 flex items-center justify-center transition-colors duration-300">📸</a>
+        <a href="#" aria-label="X" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-500 flex items-center justify-center transition-colors duration-300">🐦</a>
+        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-500 flex items-center justify-center transition-colors duration-300">▶️</a>
+        <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-500 flex items-center justify-center transition-colors duration-300">🎵</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-display font-semibold text-white mb-4">Product</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#tools" class="hover:text-white transition-colors">Tools</a></li>
+        <li><a href="#templates" class="hover:text-white transition-colors">Templates</a></li>
+        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+        <li><a href="#demo" class="hover:text-white transition-colors">Live Demo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display font-semibold text-white mb-4">Company</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-white/40">
+      <p>© <span id="year"></span> ProLens Studio. All rights reserved.</p>
+      <p>@prolensstudio · hello@prolens.studio</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* ---------- nav, menu, reveal ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>12),{passive:true});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('hidden')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ---------- live editor ---------- */
+const cvs=document.getElementById('editorCanvas'),ctx=cvs.getContext('2d');
+const dropzone=document.getElementById('dropzone'),fileInput=document.getElementById('fileInput'),fileNameEl=document.getElementById('fileName');
+let baseImage=null,rotation=0,flipped=false,presetFilter='';
+const sliders={brightness:document.getElementById('brightness'),contrast:document.getElementById('contrast'),saturation:document.getElementById('saturation')};
+
+function render(){
+  if(!baseImage)return;
+  const rot=rotation%180!==0, w=baseImage.naturalWidth, h=baseImage.naturalHeight;
+  cvs.width=rot?h:w; cvs.height=rot?w:h;
+  /* compose CSS-style filter string: user sliders + selected preset */
+  ctx.filter='brightness('+sliders.brightness.value+'%) contrast('+sliders.contrast.value+'%) saturate('+sliders.saturation.value+'%)'+(presetFilter?' '+presetFilter:'');
+  ctx.save();
+  ctx.translate(cvs.width/2,cvs.height/2);
+  ctx.rotate(rotation*Math.PI/180);
+  if(flipped)ctx.scale(-1,1);
+  ctx.drawImage(baseImage,-w/2,-h/2,w,h);
+  ctx.restore();
+  ctx.filter='none';
+}
+function showImage(img,name){
+  baseImage=img;rotation=0;flipped=false;
+  fileNameEl.textContent=name;
+  dropzone.classList.add('hidden');cvs.classList.remove('hidden');
+  render();
+}
+function importFile(file){
+  if(!file||!file.type.startsWith('image/'))return;
+  const img=new Image();
+  img.onload=()=>showImage(img,file.name);
+  img.src=URL.createObjectURL(file);
+}
+/* import button + file input */
+document.getElementById('importBtn').addEventListener('click',()=>fileInput.click());
+dropzone.addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',e=>importFile(e.target.files[0]));
+/* drag & drop */
+['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('dragover');}));
+['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.remove('dragover');}));
+dropzone.addEventListener('drop',e=>importFile(e.dataTransfer.files[0]));
+/* sample image — generated locally so the demo works without any file */
+document.getElementById('sampleBtn').addEventListener('click',()=>{
+  const t=document.createElement('canvas');t.width=640;t.height=420;const c=t.getContext('2d');
+  const g=c.createLinearGradient(0,0,640,420);
+  g.addColorStop(0,'#FDB99B');g.addColorStop(.45,'#EC4899');g.addColorStop(1,'#6366F1');
+  c.fillStyle=g;c.fillRect(0,0,640,420);
+  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(440,140,64,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(30,30,47,.55)';
+  c.beginPath();c.moveTo(0,420);c.lineTo(200,240);c.lineTo(360,420);c.closePath();c.fill();
+  c.beginPath();c.moveTo(240,420);c.lineTo(470,190);c.lineTo(640,420);c.closePath();c.fill();
+  const img=new Image();img.onload=()=>showImage(img,'sample-sunset.png');img.src=t.toDataURL('image/png');
+});
+/* sliders — live re-render, value badges */
+Object.keys(sliders).forEach(k=>sliders[k].addEventListener('input',()=>{
+  document.getElementById('v'+k.charAt(0).toUpperCase()+k.slice(1)).textContent=sliders[k].value;
+  render();
+}));
+/* presets */
+document.getElementById('presets').addEventListener('click',e=>{
+  const b=e.target.closest('.preset-btn');if(!b)return;
+  document.querySelectorAll('.preset-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');presetFilter=b.dataset.f;render();
+});
+/* rotate / flip / reset */
+document.getElementById('rotateBtn').addEventListener('click',()=>{rotation=(rotation+90)%360;render();});
+document.getElementById('flipBtn').addEventListener('click',()=>{flipped=!flipped;render();});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  sliders.brightness.value=100;sliders.contrast.value=100;sliders.saturation.value=100;
+  ['Brightness','Contrast','Saturation'].forEach(n=>document.getElementById('v'+n).textContent=100);
+  presetFilter='';document.querySelectorAll('.preset-btn').forEach((x,i)=>x.classList.toggle('active',i===0));
+  rotation=0;flipped=false;render();
+});
+/* export the edited result */
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  if(!baseImage){alert('Import an image first!');return;}
+  cvs.toBlob(b=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='prolens-edit.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  },'image/png');
+});
+</script>
+</body>
+</html>

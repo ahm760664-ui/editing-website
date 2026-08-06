@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ProLens Studio Ultimate Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="loader-ring"></div><div class="loader-text">ProLens Studio</div><div class="loader-sub">Initializing workspace...</div><div class="loader-bar"></div></div>
+<div class="page">
+<div class="topbar">
+<div class="topbar-center">
+<span class="brand"><span class="brand-icon">📷</span><span class="brand-name">ProLens</span></span>
+<span class="menu-item">File<div class="dropdown">
+<div onclick="document.getElementById('upload').click()">📂 Open <span class="shortcut">Ctrl+O</span></div>
+<div onclick="saveProject()">💾 Save Project <span class="shortcut">Ctrl+S</span></div>
+<div onclick="saveProjectToDB()">🗄 Save to Database</div>
+<div onclick="loadProject()">📁 Load Project</div>
+<div onclick="openProjectManager()">📂 Project Manager</div>
+<div class="sep"></div>
+<div onclick="openExportDialog()">📤 Export <span class="shortcut">Ctrl+Shift+E</span></div>
+<div onclick="batchExport()">📦 Batch Export</div>
+<div class="sep"></div><div onclick="showExif()">📋 EXIF Info</div>
+</div></span>
+<span class="menu-item">Edit<div class="dropdown">
+<div onclick="undo()">↶ Undo <span class="shortcut">Ctrl+Z</span></div>
+<div onclick="redo()">↷ Redo <span class="shortcut">Ctrl+Shift+Z</span></div>
+<div class="sep"></div><div onclick="resetImage()">↺ Reset All</div>
+<div onclick="toggleBeforeAfter()">👁 Before/After <span class="shortcut">B</span></div>
+</div></span>
+<span class="menu-item">Image<div class="dropdown">
+<div onclick="autoEnhance()">✨ Auto Enhance</div>
+<div onclick="aiPortraitRetouch()">🧑 AI Portrait Retouch</div>
+<div onclick="aiRemoveBackground()">✂️ Remove Background</div>
+<div onclick="aiSuperResolution()">🔍 Super Resolution</div>
+<div class="sep"></div>
+<div onclick="rotateImage()">⟳ Rotate 90° <span class="shortcut">R</span></div>
+<div onclick="flipImage()">↔ Flip H</div><div onclick="flipImageV()">↕ Flip V</div>
+</div></span>
+<span class="menu-item">Layer<div class="dropdown">
+<div onclick="createNewLayer()">➕ New Layer <span class="shortcut">Ctrl+Shift+N</span></div>
+<div onclick="duplicateActiveLayer()">📄 Duplicate <span class="shortcut">Ctrl+J</span></div>
+<div onclick="deleteActiveLayer()">🗑 Delete <span class="shortcut">Del</span></div>
+<div class="sep"></div>
+<div onclick="addLayerMask()">🎭 Add Layer Mask</div>
+<div onclick="removeLayerMask()">✖ Remove Mask</div>
+<div onclick="toggleClipMask()">📎 Toggle Clipping Mask</div>
+<div class="sep"></div>
+<div onclick="addAdjustmentLayer('curves')">🎚 Curves Adjustment</div>
+<div onclick="addAdjustmentLayer('levels')">📊 Levels Adjustment</div>
+<div onclick="addAdjustmentLayer('hsl')">🎨 HSL Adjustment</div>
+<div onclick="addAdjustmentLayer('colorbalance')">⚖️ Color Balance</div>
+<div class="sep"></div>
+<div onclick="openLayerStyles()">✨ Layer Styles</div>
+<div onclick="mergeDown()">⬇ Merge Down <span class="shortcut">Ctrl+E</span></div>
+<div onclick="flattenAll()">📋 Flatten Image</div>
+</div></span>
+<span class="menu-item">Select<div class="dropdown">
+<div onclick="setTool('rect-select')">⬜ Rectangular <span class="shortcut">M</span></div>
+<div onclick="setTool('lasso')">〰️ Lasso <span class="shortcut">L</span></div>
+<div onclick="setTool('magic-wand')">🪄 Magic Wand <span class="shortcut">W</span></div>
+<div onclick="setTool('magnetic-lasso')">🧲 Magnetic Lasso</div>
+<div class="sep"></div>
+<div onclick="openRefineEdge()">🪶 Refine Edge</div>
+<div class="sep"></div>
+<div onclick="aiSelectSubject()">🎯 Select Subject</div>
+<div onclick="aiSelectSky()">🌤 Select Sky</div>
+<div class="sep"></div>
+<div onclick="invertSelection()">🔄 Invert <span class="shortcut">Ctrl+Shift+I</span></div>
+<div onclick="featherSelection()">🪶 Feather</div>
+<div onclick="clearSelection()">❌ Deselect <span class="shortcut">Ctrl+D</span></div>
+</div></span>
+<span class="menu-item">Filter<div class="dropdown">
+<div onclick="applyFilter('gaussianBlur')">🌫 Gaussian Blur</div>
+<div onclick="applyFilter('motionBlur')">💨 Motion Blur</div>
+<div onclick="applyFilter('bloom')">✨ Bloom</div>
+<div onclick="applyFilter('oilPaint')">🎨 Oil Paint</div>
+<div onclick="applyFilter('pencilSketch')">✏️ Pencil Sketch</div>
+<div class="sep"></div>
+<div onclick="applyPreset('cinematic')">🎬 Cinematic</div>
+<div onclick="applyPreset('kodak')">🎞 Kodak Film</div>
+<div onclick="applyPreset('ccd')">📷 Vintage CCD</div>
+<div onclick="applyFilter('cyberpunk')">🌆 Cyberpunk</div>
+<div class="sep"></div>
+<div onclick="openY2KSettings()">📷 Y2K Digicam</div>
+<div class="sep"></div>
+<div onclick="applyFilterAsync('gaussianBlur')">⚡ Blur (Worker)</div>
+<div onclick="applyFilterAsync('oilPaint')">⚡ Oil Paint (Worker)</div>
+</div></span>
+<span class="menu-item">View<div class="dropdown">
+<div onclick="zoomIn()">🔍 Zoom In <span class="shortcut">+</span></div>
+<div onclick="zoomOut()">🔎 Zoom Out <span class="shortcut">-</span></div>
+<div onclick="fitImage()">⬜ Fit <span class="shortcut">Ctrl+0</span></div>
+<div onclick="resetZoom()">↺ 100% <span class="shortcut">Ctrl+1</span></div>
+<div class="sep"></div>
+<div onclick="toggleGuides()">📐 Grid <span class="shortcut">G</span></div>
+<div onclick="toggleNavigator()">🗺 Navigator</div>
+</div></span>
+<span class="menu-item">Help<div class="dropdown">
+<div onclick="showShortcuts()">⌨ Shortcuts <span class="shortcut">?</span></div>
+<div onclick="openShortcutsManager()">🔧 Customize Shortcuts</div>
+<div onclick="showAbout()">ℹ️ About</div>
+</div></span>
+</div>
+<div class="topbar-right">
+<button class="qbtn" onclick="undo()">↶</button>
+<button class="qbtn" onclick="redo()">↷</button>
+<button class="qbtn" onclick="toggleBeforeAfter()">👁</button>
+<button class="qbtn btn-primary" onclick="openExportDialog()">Export</button>
+</div>
+</div>
+<div class="app">
+<!-- TOOLBAR -->
+<div class="toolbar">
+<button class="tool-btn" data-tip="Move (V)" data-tool="move" onclick="setTool('move')">↕</button>
+<button class="tool-btn" data-tip="Rect Select (M)" data-tool="rect-select" onclick="setTool('rect-select')">⬜</button>
+<button class="tool-btn" data-tip="Lasso (L)" data-tool="lasso" onclick="setTool('lasso')">〰️</button>
+<button class="tool-btn" data-tip="Wand (W)" data-tool="magic-wand" onclick="setTool('magic-wand')">🪄</button>
+<button class="tool-btn" data-tip="Magnetic Lasso" data-tool="magnetic-lasso" onclick="setTool('magnetic-lasso')">🧲</button>
+<div class="tool-sep"></div>
+<button class="tool-btn" data-tip="Heal (J)" data-tool="heal" onclick="setTool('heal')">🩹</button>
+<button class="tool-btn" data-tip="Clone (S)" data-tool="clone" onclick="setTool('clone')">🔖</button>
+<button class="tool-btn" data-tip="Dodge (O)" data-tool="dodge" onclick="setTool('dodge')">💡</button>
+<button class="tool-btn" data-tip="Burn" data-tool="burn" onclick="setTool('burn')">🔥</button>
+<div class="tool-sep"></div>
+<button class="tool-btn" data-tip="Brush (B)" data-tool="brush" onclick="setTool('brush')">🖌️</button>
+<button class="tool-btn" data-tip="Eraser (E)" data-tool="eraser" onclick="setTool('eraser')">🧹</button>
+<button class="tool-btn" data-tip="Smudge" data-tool="smudge" onclick="setTool('smudge')">👆</button>
+<button class="tool-btn" data-tip="Blur" data-tool="blur-tool" onclick="setTool('blur-tool')">🌫️</button>
+<button class="tool-btn" data-tip="Liquify" data-tool="liquify" onclick="setTool('liquify')">🌊</button>
+<div class="tool-sep"></div>
+<button class="tool-btn" data-tip="Pen (P)" data-tool="pen" onclick="setTool('pen')">🖊️</button>
+<button class="tool-btn" data-tip="Text (T)" data-tool="text" onclick="setTool('text')">📝</button>
+<button class="tool-btn" data-tip="Shape (U)" data-tool="shape" onclick="setTool('shape')">⬡</button>
+<div class="tool-sep"></div>
+<button class="tool-btn" data-tip="Crop (C)" data-tool="crop" onclick="setTool('crop')">✂️</button>
+<button class="tool-btn" data-tip="Eyedropper (I)" data-tool="eyedropper" onclick="setTool('eyedropper')">💉</button>
+<button class="tool-btn" data-tip="Hand (H)" data-tool="hand" onclick="setTool('hand')">✋</button>
+<button class="tool-btn" data-tip="Zoom (Z)" data-tool="zoom" onclick="setTool('zoom')">🔍</button>
+<div class="tool-sep"></div>
+<input type="color" id="fgColor" value="#ffffff" style="width:28px;height:28px;border:2px solid var(--brd2);border-radius:var(--r1);cursor:pointer;padding:0;background:none" title="Foreground">
+<input type="color" id="bgColor" value="#000000" style="width:28px;height:28px;border:2px solid var(--brd2);border-radius:var(--r1);cursor:pointer;padding:0;background:none" title="Background">
+</div>
+<!-- SIDEBAR -->
+<div class="sidebar">
+<div class="sidebar-tabs">
+<div class="sidebar-tab active" onclick="switchTab(0)">Adjust</div>
+<div class="sidebar-tab" onclick="switchTab(1)">Layers</div>
+<div class="sidebar-tab" onclick="switchTab(2)">AI</div>
+<div class="sidebar-tab" onclick="switchTab(3)">FX</div>
+<div class="sidebar-tab" onclick="switchTab(4)">Paths</div>
+<div class="sidebar-tab" onclick="switchTab(5)">Export</div>
+</div>
+<!-- TAB 0: ADJUST -->
+<div class="tab-panel active" id="tabAdjust">
+<div class="panel"><div class="panel-body"><input type="file" id="upload" accept="image/*"></div></div>
+<div class="adj-section"><div class="adj-title" onclick="toggleAdj(this)">⚡ Basic <span class="arrow">▼</span></div><div class="adj-body open">
+<div class="ctrl"><label>Brightness <span class="val" id="v_brightness">100</span></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
+<div class="ctrl"><label>Contrast <span class="val" id="v_contrast">100</span></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
+<div class="ctrl"><label>Exposure <span class="val" id="v_exposure">0</span></label><input id="exposure" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Highlights <span class="val" id="v_highlights">0</span></label><input id="highlights" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Shadows <span class="val" id="v_shadows">0</span></label><input id="shadows" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Whites <span class="val" id="v_whites">0</span></label><input id="whites" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Blacks <span class="val" id="v_blacks">0</span></label><input id="blacks" type="range" min="-100" max="100" value="0"></div>
+</div></div>
+<div class="adj-section"><div class="adj-title" onclick="toggleAdj(this)">🎨 Color <span class="arrow">▼</span></div><div class="adj-body">
+<div class="ctrl"><label>Temperature <span class="val" id="v_temperature">0</span></label><input id="temperature" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Tint <span class="val" id="v_tint">0</span></label><input id="tint" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Vibrance <span class="val" id="v_vibrance">0</span></label><input id="vibrance" type="range" min="-100" max="100" value="0"></div>
+<div class="ctrl"><label>Saturation <span class="val" id="v_saturation">100</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
+<div class="ctrl"><label>HSL Hue <span class="val" id="v_hslHue">0</span></label><input id="hslHue" type="range" min="-180" max="180" value="0"></div>
+</div></div>
+<div class="adj-section"><div class="adj-title" onclick="toggleAdj(this)">✨ Detail <span class="arrow">▼</span></div><div class="adj-body">
+<div class="ctrl"><label>Clarity <span class="val" id="v_clarity">0</span></label><input id="clarity" type="range" min="0" max="100" value="0"></div>
+<div class="ctrl"><label>Sharpness <span class="val" id="v_sharpness">0</span></label><input id="sharpness" type="range" min="0" max="100" value="0"></div>
+<div class="ctrl"><label>Texture <span class="val" id="v_texture">0</span></label><input id="texture" type="range" min="0" max="100" value="0"></div>
+<div class="ctrl"><label>Dehaze <span class="val" id="v_dehaze">0</span></label><input id="dehaze" type="range" min="0" max="100" value="0"></div>
+</div></div>
+<div class="adj-section"><div class="adj-title" onclick="toggleAdj(this)">🎭 Effects <span class="arrow">▼</span></div><div class="adj-body">
+<div class="ctrl"><label>Vignette <span class="val" id="v_vignette">0</span></label><input id="vignette" type="range" min="0" max="100" value="0"></div>
+<div class="ctrl"><label>Grain <span class="val" id="v_grain">0</span></label><input id="grain" type="range" min="0" max="50" value="0"></div>
+<div class="ctrl"><label>Chromatic Abr <span class="val" id="v_chromAbr">0</span></label><input id="chromAbr" type="range" min="0" max="20" value="0"></div>
+</div></div>
+<div class="panel"><h3>🎚 Tone Curve</h3><div class="panel-body"><canvas id="curveCanvas" class="curves-canvas" width="260" height="180"></canvas>
+<select id="curveChannel" style="margin-top:6px"><option value="rgb">RGB</option><option value="red">Red</option><option value="green">Green</option><option value="blue">Blue</option></select>
+<div class="btn-grid" style="margin-top:6px"><button class="btn btn-sm" onclick="resetCurve()">Reset</button><button class="btn btn-sm" onclick="applyCurve()">Apply</button></div></div></div>
+<div class="panel"><h3>🎛 Color Grading</h3><div class="panel-body">
+<label style="font-size:11px;color:var(--t2);display:block;margin-bottom:4px">Shadows</label>
+<input type="color" id="gradeShadow" value="#000000" style="width:100%;height:28px;border:1px solid var(--brd);border-radius:var(--r1);cursor:pointer;margin-bottom:6px">
+<label style="font-size:11px;color:var(--t2);display:block;margin-bottom:4px">Highlights</label>
+<input type="color" id="gradeHighlight" value="#ffffff" style="width:100%;height:28px;border:1px solid var(--brd);border-radius:var(--r1);cursor:pointer;margin-bottom:6px">
+<button class="btn btn-sm" onclick="applyColorGrading()">Apply Grading</button></div></div>
+<div class="panel"><h3>📊 Histogram</h3><div class="panel-body"><canvas id="histogram" width="260" height="80"></canvas></div></div>
+</div>
+<!-- TAB 1: LAYERS -->
+<div class="tab-panel" id="tabLayers">
+<div class="panel"><h3>🗂 Layers</h3><div class="panel-body">
+<div class="layer-opts">
+<select id="blendMode" onchange="changeBlendActive()">
+<option>source-over</option><option>multiply</option><option>screen</option><option>overlay</option><option>darken</option><option>lighten</option><option>soft-light</option><option>hard-light</option><option>difference</option><option>color-dodge</option><option>color-burn</option><option>exclusion</option><option>hue</option><option>saturation</option><option>color</option><option>luminosity</option>
+</select>
+<input type="range" id="layerOpacity" min="0" max="100" value="100" style="width:60px" oninput="changeOpacityActive()" title="Opacity">
+</div>
+<div id="layersList" class="layer-list"></div>
+<div id="layers" class="layer-list" style="display:none"></div>
+<div class="btn-grid" style="margin-top:8px">
+<button class="btn btn-sm" onclick="createNewLayer()">➕ New</button>
+<button class="btn btn-sm" onclick="duplicateActiveLayer()">📄 Dupe</button>
+<button class="btn btn-sm" onclick="deleteActiveLayer()">🗑 Del</button>
+<button class="btn btn-sm" onclick="groupLayers()">📁 Group</button>
+</div>
+<div class="btn-grid" style="margin-top:4px">
+<button class="btn btn-sm" onclick="addLayerMask()">🎭 Mask</button>
+<button class="btn btn-sm" onclick="toggleClipMask()">📎 Clip</button>
+<button class="btn btn-sm" onclick="lockActiveLayer()">🔒 Lock</button>
+<button class="btn btn-sm" onclick="openLayerStyles()">✨ FX</button>
+</div>
+<div style="margin-top:6px"><input type="text" id="layerRename" placeholder="Rename layer..." onchange="renameActiveLayer(this.value)"></div>
+<div class="btn-grid" style="margin-top:4px">
+<button class="btn btn-sm" onclick="mergeDown()">⬇ Merge Down</button>
+<button class="btn btn-sm" onclick="flattenAll()">📋 Flatten</button>
+</div>
+</div></div>
+<div class="panel"><h3>📺 Channels</h3><div class="panel-body">
+<div class="channel-item"><div class="channel-dot" style="background:#fff"></div>RGB Composite</div>
+<div class="channel-item"><div class="channel-dot" style="background:#f44"></div>Red</div>
+<div class="channel-item"><div class="channel-dot" style="background:#4f4"></div>Green</div>
+<div class="channel-item"><div class="channel-dot" style="background:#44f"></div>Blue</div>
+<div class="channel-item"><div class="channel-dot" style="background:linear-gradient(135deg,#fff 50%,#000 50%)"></div>Alpha</div>
+</div></div>
+<div class="panel"><h3>🕘 History</h3><div class="panel-body"><div id="historyPanel">No edits yet</div></div></div>
+<div class="panel"><h3>📸 Snapshots</h3><div class="panel-body">
+<button class="btn btn-sm" onclick="saveSnapshot()">📸 Save Snapshot</button>
+<div id="historySnapshotsList" style="max-height:120px;overflow-y:auto;margin-top:6px">No snapshots</div>
+</div></div>
+<div class="panel"><h3>🗂 Gallery</h3><div class="panel-body"><div id="gallery">No projects yet</div></div></div>
+</div>
+<!-- TAB 2: AI -->
+<div class="tab-panel" id="tabAI">
+<div class="panel"><h3>🤖 AI Enhance</h3><div class="panel-body">
+<button class="btn" onclick="autoEnhance()">✨ AI Auto Enhance</button>
+<button class="btn" onclick="aiPortraitRetouch()">🧑 AI Portrait Retouch</button>
+<button class="btn" onclick="aiSkinDetect()">🙂 AI Skin Detection</button>
+<button class="btn" onclick="aiFaceDetect()">👤 AI Face Detection</button>
+</div></div>
+<div class="panel"><h3>✂️ AI Selection</h3><div class="panel-body">
+<button class="btn" onclick="aiRemoveBackground()">🖼 Remove Background</button>
+<button class="btn" onclick="aiRemoveBackgroundAdvanced()">🧠 Smart BG Removal (Edge-Aware)</button>
+<button class="btn btn-primary" onclick="aiRemoveBackgroundML()">✨ Neural BG Removal (MODNet AI)</button>
+<button class="btn" onclick="aiRemoveObjects()">🧹 Remove Objects</button>
+<button class="btn" onclick="aiSkyReplace()">🌅 Sky Replacement</button>
+<button class="btn" onclick="aiSelectSubject()">🎯 Select Subject</button>
+</div></div>
+<div class="panel"><h3>🔧 AI Processing</h3><div class="panel-body">
+<button class="btn" onclick="aiNoiseReduction()">🔇 Noise Reduction</button>
+<button class="btn" onclick="aiSuperResolution()">🔍 Super Resolution</button>
+<button class="btn" onclick="aiColorMatch()">🎨 Color Matching</button>
+<button class="btn" onclick="aiRelight()">💡 AI Relighting</button>
+</div></div>
+<div class="panel neural-panel"><h3>🧠 Neural AI Studio</h3><div class="panel-body">
+<p class="neural-subtitle">Advanced deep-learning powered processing</p>
+<button class="neural-btn" onclick="aiNeuralSceneOptimizer()"><span class="neural-icon">🌅</span><span class="neural-text"><strong>Neural Scene Optimizer</strong><small>Intelligent shadow-lifting & adaptive tone-mapping</small></span></button>
+<button class="neural-btn" onclick="aiRelight()"><span class="neural-icon">💡</span><span class="neural-text"><strong>Smart Studio Relighting</strong><small>Radial center-weighted fill light gradients</small></span></button>
+<button class="neural-btn" onclick="aiHdrBalancer()"><span class="neural-icon">📊</span><span class="neural-text"><strong>HDR Balancer</strong><small>Compress dynamic range — recover highlights & blacks</small></span></button>
+<button class="neural-btn" onclick="aiSkinEnhancer()"><span class="neural-icon">✨</span><span class="neural-text"><strong>AI Skin Enhancer</strong><small>Soften mid-tones while preserving edge detail</small></span></button>
+</div></div>
+</div>
+<!-- TAB 3: FILTERS -->
+<div class="tab-panel" id="tabFilters">
+<div class="panel"><h3>🎞 Presets</h3><div class="panel-body">
+<button class="btn" onclick="applyPreset('cinematic')">🎬 Cinematic</button>
+<button class="btn" onclick="applyPreset('kodak')">🎞 Kodak Film</button>
+<button class="btn" onclick="applyPreset('ccd')">📷 Vintage CCD</button>
+<button class="btn" onclick="applyPreset('clean')">✨ Clean Pro</button>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="savePreset()">💾 Save</button><button class="btn btn-sm" onclick="loadPreset()">📂 Load</button></div>
+</div></div>
+<div class="panel"><h3>🖼 Filters</h3><div class="panel-body">
+<button class="btn" onclick="applyFilter('gaussianBlur')">🌫 Gaussian Blur</button>
+<button class="btn" onclick="applyFilter('motionBlur')">💨 Motion Blur</button>
+<button class="btn" onclick="applyFilter('bloom')">✨ Bloom</button>
+<button class="btn" onclick="applyFilterAsync('oilPaint')">🎨 Oil Paint ⚡</button>
+<button class="btn" onclick="applyFilterAsync('pencilSketch')">✏️ Pencil Sketch ⚡</button>
+<button class="btn" onclick="applyFilterAsync('watercolor')">💧 Watercolor ⚡</button>
+<button class="btn btn-primary" onclick="applyFilterAsync('gpuEnhance')">🚀 GPU Enhance (WebGL)</button>
+<button class="btn" onclick="applyFilter('hdr')">📸 HDR</button>
+<button class="btn" onclick="applyFilter('bw')">⬛ B&W</button>
+<button class="btn" onclick="applyFilter('vintage')">📻 Vintage</button>
+<button class="btn" onclick="applyFilter('cyberpunk')">🌆 Cyberpunk</button>
+<button class="btn" onclick="openY2KSettings()">📷 Y2K Digicam</button>
+</div></div>
+<div class="panel"><h3>🖌 Brush</h3><div class="panel-body">
+<div class="ctrl"><label>Size <span class="val" id="v_brushSize">30</span></label><input id="brushSize" type="range" min="1" max="200" value="30"></div>
+<div class="ctrl"><label>Opacity <span class="val" id="v_brushOpacity">100</span></label><input id="brushOpacity" type="range" min="1" max="100" value="100"></div>
+<div class="ctrl"><label>Hardness <span class="val" id="v_brushHardness">100</span></label><input id="brushHardness" type="range" min="0" max="100" value="100"></div>
+<div class="ctrl"><label>Flow <span class="val" id="v_brushFlow">100</span></label><input id="brushFlow" type="range" min="1" max="100" value="100"></div>
+<input id="watermarkText" type="text" placeholder="Watermark text..." style="margin-top:6px">
+<button class="btn btn-sm" onclick="addWatermark()">💧 Watermark</button>
+</div></div>
+<div class="panel"><h3>✂️ Crop</h3><div class="panel-body">
+<div class="btn-grid"><button class="btn btn-sm" onclick="cropSquare()">1:1</button><button class="btn btn-sm" onclick="cropPortrait()">4:5</button><button class="btn btn-sm" onclick="cropCinema()">16:9</button><button class="btn btn-sm" onclick="cropGolden()">φ</button></div>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="applyCrop()">✂️ Apply</button><button class="btn btn-sm" onclick="toggleGuides()">📐 Grid</button></div>
+</div></div>
+<div class="panel"><h3>📝 Text/Shapes</h3><div class="panel-body">
+<input type="text" id="textInput" placeholder="Enter text..." style="margin-bottom:4px">
+<div class="ctrl" style="margin-top:4px"><label>Size</label><input id="textSize" type="range" min="8" max="200" value="40"></div>
+<select id="textFont"><option>Arial</option><option>Georgia</option><option>Inter</option><option>Courier New</option><option>Impact</option></select>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="addTextLayer()">📝 Text</button><button class="btn btn-sm" onclick="openTextControls()">🎛 Text FX</button></div>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="addShape('rect')">⬜ Rect</button><button class="btn btn-sm" onclick="addShape('circle')">⭕ Circle</button><button class="btn btn-sm" onclick="addShape('arrow')">➡ Arrow</button></div>
+</div></div>
+<div class="panel"><h3>📸 Camera Profiles</h3><div class="panel-body">
+<button class="profile-btn" onclick="applyCameraProfile('sony_alpha')"><span class="profile-icon">🎥</span><span class="profile-text"><strong>Sony Alpha</strong><small>Cinematic Tones</small></span></button>
+<button class="profile-btn" onclick="applyCameraProfile('fujifilm_chrome')"><span class="profile-icon">🎞</span><span class="profile-text"><strong>Fujifilm Classic Chrome</strong><small>Muted Tones & Desaturated</small></span></button>
+<button class="profile-btn" onclick="applyCameraProfile('leica_mono')"><span class="profile-icon">⬛</span><span class="profile-text"><strong>Leica M Monochrom</strong><small>Pure B&W Contrast</small></span></button>
+<button class="profile-btn" onclick="applyCameraProfile('canon_portrait')"><span class="profile-icon">🧑</span><span class="profile-text"><strong>Canon Portrait Science</strong><small>Warm Skin & Soft Highlights</small></span></button>
+</div></div>
+<div class="panel"><h3>📷 Vintage Digicams</h3><div class="panel-body">
+<button class="profile-btn digicam" onclick="applyCameraProfile('cybershot')"><span class="profile-icon">📷</span><span class="profile-text"><strong>Sony Cyber-shot</strong><small>Cool Tones & Crisp Edge Contrast</small></span></button>
+<button class="profile-btn digicam" onclick="applyCameraProfile('powershot')"><span class="profile-icon">📷</span><span class="profile-text"><strong>Canon PowerShot</strong><small>Vibrant Saturation & Pop</small></span></button>
+<button class="profile-btn digicam" onclick="applyCameraProfile('olympus')"><span class="profile-icon">📷</span><span class="profile-text"><strong>Olympus Camedia</strong><small>Nostalgic Flash & Warm Highlights</small></span></button>
+<button class="profile-btn digicam" onclick="applyCameraProfile('coolpix')"><span class="profile-icon">📷</span><span class="profile-text"><strong>Nikon Coolpix</strong><small>Punchy Shadows & Rich Red Tones</small></span></button>
+</div></div>
+<div class="panel"><h3>🎞 Classic Film Stocks</h3><div class="panel-body">
+<button class="profile-btn film" onclick="applyCameraProfile('portra400')"><span class="profile-icon">🎬</span><span class="profile-text"><strong>Kodak Portra 400</strong><small>Warm Skin Tones & Soft Pastel Highlights</small></span></button>
+<button class="profile-btn film" onclick="applyCameraProfile('cinestill800')"><span class="profile-icon">🎬</span><span class="profile-text"><strong>CineStill 800T</strong><small>Tungsten Glow & Halation Effect</small></span></button>
+<button class="profile-btn film" onclick="applyCameraProfile('ilfordhp5')"><span class="profile-icon">🎬</span><span class="profile-text"><strong>Ilford HP5 Plus</strong><small>High-Contrast Grainy B&W</small></span></button>
+</div></div>
+</div>
+<!-- TAB 4: PATHS -->
+<div class="tab-panel" id="tabPaths">
+<div class="panel"><h3>🖊️ Paths</h3><div class="panel-body">
+<div id="pathsList"></div>
+<div class="btn-grid"><button class="btn btn-sm" onclick="newPath()">➕ New Path</button><button class="btn btn-sm" onclick="deletePath()">🗑 Delete</button></div>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="strokePath()">✏️ Stroke</button><button class="btn btn-sm" onclick="fillPath()">🎨 Fill</button></div>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="pathToSelection()">⬜ To Select</button><button class="btn btn-sm" onclick="closePath()">⭕ Close</button></div>
+<p style="font-size:10px;color:var(--t3);margin-top:8px">Select Pen tool (P) and click to add anchor points. Hold Shift for straight lines.</p>
+</div></div>
+<div class="panel"><h3>⚙️ Liquify</h3><div class="panel-body">
+<div class="ctrl"><label>Brush Size <span class="val" id="v_liqSize">50</span></label><input id="liqSize" type="range" min="10" max="200" value="50"></div>
+<div class="ctrl"><label>Pressure <span class="val" id="v_liqPressure">50</span></label><input id="liqPressure" type="range" min="1" max="100" value="50"></div>
+<div class="btn-grid"><button class="btn btn-sm" onclick="liqMode='push'">Push</button><button class="btn btn-sm" onclick="liqMode='pull'">Pull</button></div>
+<div class="btn-grid" style="margin-top:4px"><button class="btn btn-sm" onclick="liqMode='twirl-cw'">Twirl →</button><button class="btn btn-sm" onclick="liqMode='twirl-ccw'">Twirl ←</button></div>
+<button class="btn btn-sm" onclick="applyLiquify()">Apply Liquify</button>
+<button class="btn btn-sm" onclick="resetLiquify()">Reset</button>
+</div></div>
+</div>
+<!-- TAB 5: EXPORT -->
+<div class="tab-panel" id="tabExport">
+<div class="panel"><h3>📤 Quick Export</h3><div class="panel-body">
+<div class="ctrl"><label>Quality <span class="val" id="v_quality">90</span></label><input id="quality" type="range" min="10" max="100" value="90"></div>
+<select id="exportFormat"><option value="png">PNG</option><option value="jpg">JPEG</option><option value="webp">WebP</option></select>
+<button class="btn btn-primary" onclick="downloadImage()" style="margin-top:8px">📤 Export Now</button>
+<button class="btn" onclick="openExportDialog()">⚙️ Advanced Export</button>
+<button class="btn" onclick="saveProject()">💾 Save Project</button>
+<button class="btn" onclick="exportPDF()">📄 Export PDF</button>
+</div></div>
+<div class="panel"><h3>📋 Metadata</h3><div class="panel-body">
+<div id="exifPanel"><p style="color:var(--t3);font-size:11px">Load an image to view EXIF</p></div>
+<input type="text" id="metaTitle" placeholder="Title" style="margin-bottom:4px">
+<input type="text" id="metaAuthor" placeholder="Author" style="margin-bottom:4px">
+</div></div>
+<div class="panel"><h3>⚙️ Settings</h3><div class="panel-body">
+<label style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="autoSave" checked> Auto Save</label>
+<button class="btn btn-sm" onclick="clearMemory()" style="margin-top:8px">🧹 Clear Memory</button>
+</div></div>
+</div>
+</div>
+<!-- EDITOR -->
+<div class="editor" id="editorArea">
+<div class="drop" id="dropZone">Drop image here or click File → Open</div>
+<canvas id="canvas"></canvas>
+<canvas id="pathCanvas" class="path-canvas"></canvas>
+<canvas id="selectionCanvas" class="selection-overlay" style="display:none"></canvas>
+<div class="navigator" id="navigator"><canvas id="navCanvas" width="140" height="100"></canvas></div>
+<div class="canvas-bar"><button onclick="fitImage()">⬜ Fit</button><button onclick="zoomOut()">−</button><span id="zoomText">100%</span><button onclick="zoomIn()">+</button><button onclick="resetZoom()">↺</button></div>
+<div id="analysisPanel"><h3>📊 Analysis</h3><p id="exposureScore">Exposure: —</p><p id="brightnessScore">Brightness: —</p><p id="colorScore">Color: —</p><p id="recommendation">Tip: Load an image</p></div>
+</div>
+</div>
+<div class="statusbar">
+<span id="imageName"><span class="dot"></span>No Image</span>
+<span id="zoomText2">100%</span>
+<span id="cursorPos">0, 0</span>
+<span id="canvasSize">—</span>
+<span id="toolName" style="margin-left:auto">Move</span>
+<span id="saveStatus">Ready</span>
+</div>
+</div>
+<div id="cameraBox"><video id="camera" autoplay></video><br><button class="btn" onclick="capturePhoto()">📷 Capture</button><button class="btn btn-danger" onclick="closeCamera()">✕ Close</button></div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"><div class="modal" id="modalContent" onclick="event.stopPropagation()"></div></div>
+<div class="ctx-menu" id="ctxMenu"></div>
+<div class="toast" id="toast"></div>
+<script>setTimeout(function(){var l=document.getElementById('loader');if(l){l.style.transition='opacity 0.4s';l.style.opacity='0';setTimeout(function(){l.style.display='none';},400);}},1000);</script>
+<script>
+// ES modules are blocked by browsers on file:// URLs, so when the app is
+// opened directly from disk we load the generated single-file classic
+// bundle instead (regenerate with build-bundle.ps1 after code changes).
+// Web Workers are unavailable on file://; every worker task has a
+// synchronous fallback, so all features still work.
+if(location.protocol==='file:'){
+  window.PL_FILE_MODE=true;
+  document.write('<script src="bundle.js"><\/script>');
+}else{
+  document.write('<script type="module" src="main.js"><\/script>');
+}
+</script>
+</body>
+</html>
